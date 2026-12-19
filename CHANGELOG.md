@@ -2,6 +2,13 @@
 
 All notable changes to StayClosed are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `INTRODUCTION.md`: a standalone bilingual (Chinese/English) project overview, status summary, sharing blurbs and suggested GitHub About topics.
+- CI status badge, repository link and clone commands in both READMEs; links to the bilingual overview.
+
 ## [0.1.0] - 2026-12-19
 
 First public MVP.

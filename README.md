@@ -1,4 +1,4 @@
-<div align="right"><a href="README.en.md">English</a></div>
+<div align="right"><a href="README.en.md">English</a> · <a href="INTRODUCTION.md">中英双语简介</a></div>
 
 <img src="assets/logo.svg" width="112" align="right" alt="StayClosed logo" />
 
@@ -11,6 +11,7 @@
 ![powershell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
+[![ci](https://github.com/Dmicrocosm/StayClosed/actions/workflows/ci.yml/badge.svg)](https://github.com/Dmicrocosm/StayClosed/actions/workflows/ci.yml)
 
 StayClosed 是一个 Windows 优先、配置驱动的开源小工具。它不试图“优化”整个系统，只做两件具体的事：
 
@@ -50,7 +51,11 @@ StayClosed 是一个 Windows 优先、配置驱动的开源小工具。它不试
 ## 快速开始
 
 ```powershell
-# 在仓库根目录；如果脚本被策略阻止，用 powershell -ExecutionPolicy Bypass -File ... 形式
+# 克隆仓库并进入目录
+git clone https://github.com/Dmicrocosm/StayClosed.git
+cd StayClosed
+
+# 如果脚本被策略阻止，用 powershell -ExecutionPolicy Bypass -File ... 形式
 .\stayclosed.ps1 help
 .\stayclosed.ps1 list
 .\stayclosed.ps1 doctor

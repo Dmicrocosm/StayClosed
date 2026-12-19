@@ -1,4 +1,4 @@
-<div align="right"><a href="README.md">中文</a></div>
+<div align="right"><a href="README.md">中文</a> · <a href="INTRODUCTION.md">Bilingual overview</a></div>
 
 <img src="assets/logo.svg" width="112" align="right" alt="StayClosed logo" />
 
@@ -10,6 +10,7 @@
 ![powershell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
+[![ci](https://github.com/Dmicrocosm/StayClosed/actions/workflows/ci.yml/badge.svg)](https://github.com/Dmicrocosm/StayClosed/actions/workflows/ci.yml)
 
 StayClosed is a small, profile-driven PowerShell tool for Windows that does two focused things:
 
@@ -49,7 +50,11 @@ StayClosed is a small, profile-driven PowerShell tool for Windows that does two 
 ## Quick start
 
 ```powershell
-# From the repository root. If script execution is blocked, run:
+# Clone the repository and enter it
+git clone https://github.com/Dmicrocosm/StayClosed.git
+cd StayClosed
+
+# If script execution is blocked, run:
 # powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\stayclosed.ps1 <command> ...
 .\stayclosed.ps1 help
 .\stayclosed.ps1 list
