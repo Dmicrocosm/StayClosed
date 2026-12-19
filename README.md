@@ -1,4 +1,4 @@
-<div align="right"><a href="README.en.md">English</a> · <a href="INTRODUCTION.md">中英双语简介</a></div>
+<div align="right"><a href="README.en.md">English</a> · <a href="INTRODUCTION.md">中英双语简介</a> · <a href="docs/releases/v0.1.0.md">v0.1.0 发布说明</a></div>
 
 <img src="assets/logo.svg" width="112" align="right" alt="StayClosed logo" />
 

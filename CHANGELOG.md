@@ -7,6 +7,7 @@ All notable changes to StayClosed are documented here. Format follows [Keep a Ch
 ### Added
 
 - `INTRODUCTION.md`: a standalone bilingual (Chinese/English) project overview, status summary, sharing blurbs and suggested GitHub About topics.
+- Bilingual v0.1.0 release notes in `docs/releases/v0.1.0.md`, linked from both READMEs and the overview.
 - CI status badge, repository link and clone commands in both READMEs; links to the bilingual overview.
 
 ## [0.1.0] - 2026-12-19

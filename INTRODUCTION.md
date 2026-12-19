@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/Dmicrocosm/StayClosed/actions/workflows/ci.yml/badge.svg)](https://github.com/Dmicrocosm/StayClosed/actions/workflows/ci.yml)
 
-[中文](#中文) | [English](#english)
+[中文](#中文) | [English](#english) | [v0.1.0 Release Notes](docs/releases/v0.1.0.md)
 
 ---
 
@@ -90,6 +90,7 @@ StayClosed 会按你的配置修改注册表、计划任务、服务、启动项
 | [docs/SAFETY.md](docs/SAFETY.md) | 使用前必读：改动范围、权限、进程清理风险 |
 | [docs/CLAUDE-CASE-STUDY.md](docs/CLAUDE-CASE-STUDY.md) | Claude Desktop `CoworkVMService` 案例与实测 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 更新守护任务、更多预设、GUI/打包计划 |
+| [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md) | v0.1.0 发布说明（中英双语） |
 | [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) | 贡献指南、安全问题报告流程 |
 
 ### 许可证
@@ -184,6 +185,7 @@ Read [docs/SAFETY.md](docs/SAFETY.md) for the full safety notes. StayClosed does
 | [docs/SAFETY.md](docs/SAFETY.md) | What it changes, permissions, process-cleanup risks |
 | [docs/CLAUDE-CASE-STUDY.md](docs/CLAUDE-CASE-STUDY.md) | Claude Desktop `CoworkVMService` case study and live test |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Update guard task, more presets, GUI/packaging plans |
+| [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md) | v0.1.0 release notes (Chinese/English) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) | Contribution guide and private vulnerability reporting |
 
 ### License
