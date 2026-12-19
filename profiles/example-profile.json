@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "example-app",
+  "name": "Example App",
+  "description": "Template profile. Copy to profiles\\<id>.json and replace every value. Run 'discover -Hint <text>' first to find real auto-start entries.",
+  "app": {
+    "processNames": ["ExampleApp"],
+    "pathGlobs": ["%ProgramFiles%\\Example App\\ExampleApp.exe"]
+  },
+  "launch": {
+    "type": "path",
+    "path": "%ProgramFiles%\\Example App\\ExampleApp.exe",
+    "arguments": "",
+    "workingDirectory": "%ProgramFiles%\\Example App"
+  },
+  "autostart": [
+    {
+      "id": "example-run-key",
+      "type": "registry-run",
+      "description": "Example Run value (optional, remove if not present)",
+      "key": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "name": "ExampleApp",
+      "valuePattern": "ExampleApp\\.exe",
+      "action": "disable"
+    },
+    {
+      "id": "example-service",
+      "type": "service",
+      "description": "Example classic service (optional, remove if not present)",
+      "serviceName": "ExampleService",
+      "method": "scm",
+      "action": "manual"
+    }
+  ],
+  "cleanup": {
+    "quietSeconds": 10,
+    "startupTimeoutSeconds": 60,
+    "pollSeconds": 2,
+    "services": [
+      {
+        "name": "ExampleService",
+        "stop": true,
+        "waitSeconds": 15
+      }
+    ],
+    "processes": [
+      {
+        "id": "example-leftovers",
+        "description": "Child helpers left behind after the app exits",
+        "processNames": ["ExampleHelper"],
+        "pathGlobs": ["%ProgramFiles%\\Example App\\*"]
+      }
+    ]
+  },
+  "shortcut": {
+    "icon": "%ProgramFiles%\\Example App\\ExampleApp.exe",
+    "description": "Start Example App and clean up after it exits."
+  }
+}

@@ -1,0 +1,80 @@
+name: Bug report
+description: Something did not work as expected
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please redact usernames, paths, tokens and private content from logs/screenshots.
+        For security issues, use the private advisory process in SECURITY.md instead.
+  - type: input
+    id: version
+    attributes:
+      label: StayClosed version / commit
+      placeholder: "0.1.0 or commit SHA"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version / build
+      placeholder: "e.g. Windows 11 24H2 (10.0.26100)"
+    validations:
+      required: true
+  - type: input
+    id: ps
+    attributes:
+      label: PowerShell version
+      placeholder: "$PSVersionTable.PSVersion"
+    validations:
+      required: true
+  - type: dropdown
+    id: command
+    attributes:
+      label: Command
+      options:
+        - list
+        - discover
+        - status
+        - apply
+        - restore
+        - launch
+        - cleanup
+        - shortcut
+        - doctor
+        - other
+    validations:
+      required: true
+  - type: input
+    id: profile
+    attributes:
+      label: Profile id or path
+      placeholder: "claude-desktop / profiles/my-app.json"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / output (redacted)
+      description: "stayclosed.log paths: %LOCALAPPDATA%\\StayClosed\\logs\\stayclosed.log; launcher shortcut logs under logs\\launcher.log if applicable."
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: I reproduced this with a disposable profile / `-DryRun` where possible and have not included secrets or private data.
+          required: true

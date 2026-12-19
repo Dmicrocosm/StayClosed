@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "claude-desktop",
+  "name": "Claude Desktop",
+  "description": "Claude Desktop ships a Windows service called CoworkVMService. It auto-starts with Windows and stays running after Claude exits. This preset keeps it Manual (Start=3), disables the app's own startup task, and stops the service after a real exit.",
+  "homepage": "https://claude.ai/download",
+  "notes": "Tested on Windows 11 with Claude Desktop 18.35363.2.0 and 19.39161.4.0 (2026-12-19). Do not use Start=4 for CoworkVMService: Disabled can prevent Claude Desktop from opening. Clicking the window X only hides Claude to the tray; use the tray Quit or File > Quit so the launcher can clean up.",
+  "app": {
+    "processNames": ["Claude", "claude"],
+    "pathGlobs": ["%ProgramFiles%\\WindowsApps\\Claude_*\\app\\Claude.exe"]
+  },
+  "launch": {
+    "type": "appx",
+    "appId": "Claude_pzs8sxrjxfjjc!Claude"
+  },
+  "autostart": [
+    {
+      "id": "claude-startup-task",
+      "type": "appx-startup-task",
+      "description": "Claude's own Run on startup task (per-user AppX startup task)",
+      "packageFamily": "Claude_pzs8sxrjxfjjc",
+      "taskId": "ClaudeStartup",
+      "action": "disable"
+    },
+    {
+      "id": "cowork-vm-service",
+      "type": "service",
+      "description": "Claude Cowork VM service. Keep Manual (Start=3), not Disabled (Start=4).",
+      "serviceName": "CoworkVMService",
+      "method": "registry",
+      "action": "manual"
+    }
+  ],
+  "cleanup": {
+    "quietSeconds": 10,
+    "startupTimeoutSeconds": 60,
+    "pollSeconds": 2,
+    "services": [
+      {
+        "name": "CoworkVMService",
+        "stop": true,
+        "waitSeconds": 15
+      }
+    ],
+    "processes": [
+      {
+        "id": "claude-package-leftovers",
+        "description": "Anything still running from the Claude MSIX package",
+        "pathGlobs": ["%ProgramFiles%\\WindowsApps\\Claude_*"]
+      },
+      {
+        "id": "claude-chrome-native-host",
+        "description": "Claude's Chrome extension native messaging host",
+        "processNames": ["chrome-native-host"],
+        "pathGlobs": ["%LOCALAPPDATA%\\Claude-Data\\*", "%APPDATA%\\Claude\\*"]
+      }
+    ]
+  },
+  "shortcut": {
+    "icon": "%ProgramFiles%\\WindowsApps\\Claude_*\\app\\Claude.exe",
+    "description": "Start Claude Desktop; stop CoworkVMService and clean up Claude background leftovers after you exit."
+  }
+}

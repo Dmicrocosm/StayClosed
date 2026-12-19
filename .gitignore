@@ -1,0 +1,20 @@
+# Runtime data / logs / backups (StayClosed writes these under %LOCALAPPDATA%\StayClosed by default)
+logs/
+backups/
+*.log
+
+# Shortcuts and OS/editor noise
+*.lnk
+desktop.ini
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Local tooling / test scratch
+.tools/
+tests/.tmp/
+
+# Local-only profiles / secrets
+profiles/*.local.json
+*.secrets.json

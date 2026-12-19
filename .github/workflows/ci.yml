@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pester:
+    name: Pester (Windows PowerShell 5.1)
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Pester 5.7.1 (test dependency only)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          $dest = Join-Path $env:RUNNER_TEMP 'pester'
+          New-Item -ItemType Directory -Path $dest -Force | Out-Null
+          $pkg = Join-Path $dest 'Pester.zip'
+          Invoke-WebRequest -Uri 'https://www.powershellgallery.com/api/v2/package/Pester/5.7.1' -OutFile $pkg -UseBasicParsing
+          Expand-Archive -LiteralPath $pkg -DestinationPath (Join-Path $dest 'extracted') -Force
+          $psd = Get-ChildItem (Join-Path $dest 'extracted') -Filter 'Pester.psd1' -Recurse | Select-Object -First 1
+          if (-not $psd) { throw 'Pester.psd1 not found after extraction' }
+          "PESTER_PSD1=$($psd.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding ascii
+
+      - name: Run tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module $env:PESTER_PSD1 -Force
+          $result = Invoke-Pester -Path '.\tests\StayClosed.Tests.ps1' -Output Detailed -PassThru
+          if ($result.FailedCount -gt 0) { exit 1 }
+
+      - name: CLI smoke (read-only)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\stayclosed.ps1 doctor
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\stayclosed.ps1 list
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\stayclosed.ps1 status claude-desktop

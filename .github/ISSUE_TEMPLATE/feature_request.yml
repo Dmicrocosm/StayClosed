@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest a new rule, preset, CLI feature or integration
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What Windows app or background behavior are you trying to control?
+      placeholder: "App name, version, what auto-starts or lingers after exit..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: A rule type, profile snippet, CLI flag, preset or docs change.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / workaround
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety notes
+      description: "Could this kill unrelated processes, touch boot-critical services, or use Start=4? Any admin requirements?"
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Are you willing to open a PR?
+      options:
+        - "Yes"
+        - "Maybe, with guidance"
+        - "No"
